@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+      background-color: gray;
+      
+    }
+    .boss{
+      display: block;
+      outline: none;
+    }
+   .km-convert{
+    justify-content: center;
+   }
+    input{
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+    <div class="boss">
+  <h1>Conversion from Kilometre to Metre</h1>
+  <div class="fees">
+  <div class="km-convert">
+    <h3>KM</h3>
+  <input type="number" class="left-hand" placeholder="kilometre value" onkeyup="product();">
+   
+  </div>
+  <br>
+  <span class="error"></span>
+  <!-- <button onclick="product();">Convert</button> -->
+
+  <div class="admin">
+    <h3>M</h3>
+  <input type="number"  class="right-hand" placeholder="metre value" readonly>
+  </div>
+  </div>
+  </div>
+<script>
+  let metreConvert = 1000;
+  let leftHand = document.querySelector(".left-hand")
+  let rightHand = document.querySelector(".right-hand")
+  let errorMessage = document.querySelector(".error")
+
+  
+    function isNumber(){
+      let checkForNumber = isNaN(Number(leftHand.value));
+      if (leftHand.value === ""){
+        errorMessage.innerText = "";
+      }
+      else if (checkForNumber === true){
+        console.log("Not a number");
+        errorMessage.innerText = "Not a number"
+      }
+      else {
+        console.log("Number");
+      }
+    }
+    function product(){
+      return (rightHand.value = metreConvert * Number(leftHand.value));
+    }
+
+</script>
+</body>
+</html>
